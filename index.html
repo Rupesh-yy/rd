@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Rose Day</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Arial', sans-serif;
+    background: linear-gradient(to bottom, #ff758c, #ff7eb3);
+    color: white;
+    text-align: center;
+}
+
+/* NAVIGATION */
+nav {
+    background: rgba(0,0,0,0.3);
+    padding: 15px;
+}
+nav a {
+    color: white;
+    text-decoration: none;
+    margin: 15px;
+    font-size: 18px;
+}
+
+/* SECTIONS */
+section {
+    padding: 80px 20px;
+}
+
+/* HOME */
+#home h1 {
+    font-size: 50px;
+}
+
+/* FALLING ROSES */
+.rose {
+    position: fixed;
+    top: -50px;
+    font-size: 30px;
+    animation: fall linear infinite;
+}
+
+@keyframes fall {
+    0% { transform: translateY(-50px); }
+    100% { transform: translateY(100vh); }
+}
+
+/* SLIDESHOW IMAGE */
+.slideshow img {
+    width: 350px;
+    border-radius: 15px;
+    display: none;
+    box-shadow: 0 0 15px rgba(0,0,0,0.3);
+}
+
+/* BUTTON */
+button {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 20px;
+    background: #ff1744;
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+/* FOOTER */
+footer {
+    background: rgba(0,0,0,0.3);
+    padding: 10px;
+}
+</style>
+</head>
+
+<body>
+
+<!-- BACKGROUND MUSIC -->
+<audio id="bgMusic" loop>
+  <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+</audio>
+
+<nav>
+  <a href="#home">Home</a>
+  <a href="#slideshow">Gallery</a>
+  <a href="#message">Message</a>
+</nav>
+
+<!-- HOME -->
+<section id="home">
+  <h1>🌹 Happy Rose Day 🌹</h1>
+  <p>Love is like a rose — beautiful yet delicate.</p>
+  <button onclick="playMusic()">Play Music 🎶</button>
+</section>
+
+<!-- SLIDESHOW (YOUR IMAGE) -->
+<section id="slideshow">
+  <h2>Rose Gallery</h2>
+  <div class="slideshow">
+    <img src="WhatsApp Image 2025-12-31 at 10.27.34 PM.jpeg" class="slide">
+  </div>
+</section>
+
+<!-- PERSONALIZED MESSAGE -->
+<section id="message">
+  <h2>Special Message</h2>
+  <input type="text" id="nameInput" placeholder="Enter your loved one's name">
+  <br><br>
+  <button onclick="showMessage()">Show Message</button>
+  <h3 id="personalMsg"></h3>
+</section>
+
+<footer>
+  Made with ❤️ for Rose Day
+</footer>
+
+<script>
+// FALLING ROSES
+function createRose() {
+  const rose = document.createElement("div");
+  rose.innerHTML = "🌹";
+  rose.classList.add("rose");
+  rose.style.left = Math.random() * 100 + "vw";
+  rose.style.animationDuration = (Math.random() * 3 + 2) + "s";
+  document.body.appendChild(rose);
+
+  setTimeout(() => { rose.remove(); }, 5000);
+}
+setInterval(createRose, 300);
+
+// BACKGROUND MUSIC
+function playMusic() {
+  document.getElementById("bgMusic").play();
+}
+
+// SLIDESHOW (even with one image, this keeps it working)
+let slideIndex = 0;
+showSlides();
+function showSlides() {
+  let slides = document.getElementsByClassName("slide");
+  for (let i = 0; i < slides.length; i++) {
+    slides[i].style.display = "none";
+  }
+  slideIndex++;
+  if (slideIndex > slides.length) { slideIndex = 1; }
+  slides[slideIndex - 1].style.display = "block";
+  setTimeout(showSlides, 2000);
+}
+
+// PERSONALIZED MESSAGE
+function showMessage() {
+  let name = document.getElementById("nameInput").value;
+  if (name === "") name = "My Love";
+  document.getElementById("personalMsg").innerHTML =
+    "Happy Rose Day, " + name + "! 🌹 You make my world beautiful! ❤️";
+}
+</script>
+
+</body>
+</html>
